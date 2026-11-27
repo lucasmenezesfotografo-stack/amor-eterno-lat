@@ -11,6 +11,11 @@ import { useRef, useState } from "react";
 import { romanticTracks } from "@/components/SoundtrackSelector";
 import MusicActivationOverlay from "@/components/MusicActivationOverlay";
 import demoCoupleImage from "@/assets/demo-couple.jpg";
+import demoMemory1 from "@/assets/demo-memory-1.jpg";
+import demoMemory2 from "@/assets/demo-memory-2.jpg";
+import demoMemory3 from "@/assets/demo-memory-3.jpg";
+import demoMemory4 from "@/assets/demo-memory-4.jpg";
+import MemoryGallery from "@/components/MemoryGallery";
 import { useLanguage, LanguageToggle } from "@/hooks/use-language";
 
 const DemoPage = () => {
@@ -26,6 +31,19 @@ const DemoPage = () => {
     it: `Mio caro Miguel,\n\nOgni giorno al tuo fianco è un regalo che custodisco con tutto il cuore. Da quel 15 giugno in cui le nostre strade si sono incrociate, ho capito che la mia vita era cambiata per sempre.\n\nSei il mio migliore amico, il mio confidente, il mio compagno di avventure. Con te ho imparato che il vero amore non è perfetto, ma reale.\n\nGrazie per scegliermi ogni giorno, per amarmi come sono, per rendere la nostra storia così bella.\n\nTi amo oltre le parole,\nSofía ❤️`,
     pl: `Mój kochany Miguelu,\n\nKażdy dzień u Twojego boku to prezent, który pielęgnuję całym sercem. Od tego 15 czerwca, kiedy nasze drogi się skrzyżowały, wiedziałam, że moje życie zmieniło się na zawsze.\n\nJesteś moim najlepszym przyjacielem, powiernikiem i towarzyszem przygód. Przy Tobie nauczyłam się, że prawdziwa miłość nie jest idealna, ale prawdziwa.\n\nDziękuję, że wybierasz mnie każdego dnia, że kochasz mnie taką, jaka jestem, i że nasza historia jest tak piękna.\n\nKocham Cię ponad wszystkie słowa,\nSofía ❤️`,
   };
+
+  const memoryTexts: Record<string, [string, string][]> = {
+    es: [["Nuestra primera cita", "Aquel café que se volvió cena y una conversación que no queríamos terminar."],["Nuestro primer viaje", "Perdidos por calles antiguas, riendo de todo. Contigo cualquier lugar es casa."],["Juntos en la nieve", "Hacía muchísimo frío, pero tu abrazo me mantuvo caliente todo el día."],["Nuestro hogar", "Las primeras llaves de nuestro nido. Aquí empieza un nuevo capítulo."]],
+    en: [["Our first date", "That coffee that turned into dinner and a conversation we never wanted to end."],["Our first trip", "Lost in old streets, laughing at everything. With you, anywhere feels like home."],["Together in the snow", "It was freezing, but your hug kept me warm all day long."],["Our home", "The first keys to our little nest. A new chapter begins here."]],
+    pt: [["Nosso primeiro encontro", "Aquele café que virou jantar e uma conversa que não queríamos que acabasse."],["Nossa primeira viagem", "Perdidos por ruas antigas, rindo de tudo. Com você, qualquer lugar é casa."],["Juntos na neve", "Estava congelando, mas seu abraço me aqueceu o dia inteiro."],["Nosso lar", "As primeiras chaves do nosso cantinho. Aqui começa um novo capítulo."]],
+    it: [["Il nostro primo appuntamento", "Quel caffè diventato cena e una conversazione che non volevamo finisse."],["Il nostro primo viaggio", "Persi tra vecchie strade, ridendo di tutto. Con te ogni posto è casa."],["Insieme sulla neve", "Faceva freddissimo, ma il tuo abbraccio mi ha scaldato tutto il giorno."],["La nostra casa", "Le prime chiavi del nostro nido. Qui inizia un nuovo capitolo."]],
+    pl: [["Nasza pierwsza randka", "Kawa, która zamieniła się w kolację, i rozmowa, której nie chcieliśmy kończyć."],["Nasza pierwsza podróż", "Zagubieni w starych uliczkach, śmiejąc się ze wszystkiego. Z Tobą wszędzie jest dom."],["Razem na śniegu", "Było lodowato, ale Twój uścisk grzał mnie przez cały dzień."],["Nasz dom", "Pierwsze klucze do naszego gniazdka. Tu zaczyna się nowy rozdział."]],
+  };
+  const demoMemories = (memoryTexts[language] || memoryTexts.es).map(([title, caption], i) => ({
+    imageUrl: [demoMemory1, demoMemory2, demoMemory3, demoMemory4][i],
+    title,
+    caption,
+  }));
 
   // Demo couple data
   const demoData = {
@@ -192,6 +210,13 @@ const DemoPage = () => {
       <section className="py-16 sm:py-24 px-4">
         <div className="container mx-auto max-w-2xl">
           <LoveLetter content={demoData.loveLetter} author={demoData.person1} />
+        </div>
+      </section>
+
+      {/* Memories Section */}
+      <section className="py-16 sm:py-24 px-4">
+        <div className="container mx-auto max-w-2xl">
+          <MemoryGallery memories={demoMemories} designStyle="classic" />
         </div>
       </section>
 
