@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ExternalLink, Copy, X } from "lucide-react";
+import { ExternalLink, Copy, AlertTriangle } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { useToast } from "@/hooks/use-toast";
 
@@ -21,88 +21,109 @@ export function useIsInAppBrowser() {
   return browser;
 }
 
+const COPY: Record<string, { title: (b: string) => string; body: (b: string) => string; tip1: string; tip2: string; open: string; copy: string; copied: string; paste: string; cont: string }> = {
+  es: {
+    title: () => "Abre esta página en el navegador de tu celular",
+    body: (b) => `El navegador de ${b} bloquea las fotos y la página puede no funcionar correctamente.`,
+    tip1: "Toca los 3 puntos (⋯) arriba y elige \"Abrir en el navegador\"",
+    tip2: "O busca memoryl.ink en Google desde tu celular",
+    open: "Abrir en el navegador", copy: "Copiar enlace", copied: "¡Enlace copiado!", paste: "Pégalo en Chrome o Safari", cont: "Continuar aquí de todos modos",
+  },
+  en: {
+    title: () => "Open this page in your phone's browser",
+    body: (b) => `${b}'s browser blocks photos and the page may not work properly.`,
+    tip1: "Tap the 3 dots (⋯) at the top and choose \"Open in browser\"",
+    tip2: "Or search memoryl.ink on Google from your phone",
+    open: "Open in browser", copy: "Copy link", copied: "Link copied!", paste: "Paste it in Chrome or Safari", cont: "Continue here anyway",
+  },
+  pt: {
+    title: () => "Abra esta página no navegador do seu celular",
+    body: (b) => `O navegador do ${b} bloqueia as fotos e a página pode não funcionar direito.`,
+    tip1: "Toque nos 3 pontinhos (⋯) no topo e escolha \"Abrir no navegador\"",
+    tip2: "Ou pesquise memoryl.ink no Google do seu celular",
+    open: "Abrir no navegador", copy: "Copiar link", copied: "Link copiado!", paste: "Cole no Chrome ou Safari", cont: "Continuar aqui mesmo assim",
+  },
+  it: {
+    title: () => "Apri questa pagina nel browser del tuo telefono",
+    body: (b) => `Il browser di ${b} blocca le foto e la pagina potrebbe non funzionare correttamente.`,
+    tip1: "Tocca i 3 puntini (⋯) in alto e scegli \"Apri nel browser\"",
+    tip2: "Oppure cerca memoryl.ink su Google dal tuo telefono",
+    open: "Apri nel browser", copy: "Copia link", copied: "Link copiato!", paste: "Incollalo in Chrome o Safari", cont: "Continua qui comunque",
+  },
+  pl: {
+    title: () => "Otwórz tę stronę w przeglądarce telefonu",
+    body: (b) => `Przeglądarka ${b} blokuje zdjęcia i strona może nie działać poprawnie.`,
+    tip1: "Stuknij 3 kropki (⋯) u góry i wybierz \"Otwórz w przeglądarce\"",
+    tip2: "Lub wyszukaj memoryl.ink w Google na telefonie",
+    open: "Otwórz w przeglądarce", copy: "Kopiuj link", copied: "Link skopiowany!", paste: "Wklej go w Chrome lub Safari", cont: "Mimo to kontynuuj tutaj",
+  },
+};
+
 const InAppBrowserBanner = () => {
-  const browser = useIsInAppBrowser();
+  const detected = useIsInAppBrowser();
+  const forced = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("inapp") === "1";
+  const browser = detected || (forced ? "TikTok" : null);
   const [dismissed, setDismissed] = useState(false);
   const { language } = useLanguage();
   const { toast } = useToast();
 
   if (!browser || dismissed) return null;
 
-  const isES = language === "es";
-  const isPL = language === "pl";
+  const c = COPY[language] || COPY.es;
   const url = window.location.href;
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      toast({
-        title: isPL ? "Link skopiowany!" : isES ? "¡Enlace copiado!" : "Link copied!",
-        description: isPL ? "Wklej go w Chrome lub Safari" : isES ? "Pégalo en Chrome o Safari" : "Paste it in Chrome or Safari",
-      });
     } catch {
-      // Fallback
       const input = document.createElement("input");
       input.value = url;
       document.body.appendChild(input);
       input.select();
       document.execCommand("copy");
       document.body.removeChild(input);
-      toast({
-        title: isPL ? "Link skopiowany!" : isES ? "¡Enlace copiado!" : "Link copied!",
-      });
     }
+    toast({ title: c.copied, description: c.paste });
   };
 
   const handleOpenExternal = () => {
-    // Try intent-based opening for Android
     const isAndroid = /android/i.test(navigator.userAgent);
     if (isAndroid) {
       window.location.href = `intent://${url.replace(/^https?:\/\//, "")}#Intent;scheme=https;end`;
     } else {
-      // iOS: suggest copy + open Safari
       window.open(url, "_system");
     }
   };
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[9999] bg-amber-50 border-b border-amber-200 px-4 py-3 shadow-sm">
-      <div className="max-w-lg mx-auto flex items-start gap-3">
-        <div className="flex-1 min-w-0">
-          <p className="text-sm text-amber-900 font-medium">
-            {isPL ? `Przeglądarka ${browser} może blokować przesyłanie zdjęć.` : isES
-              ? `El navegador de ${browser} puede bloquear envío de fotos.`
-              : `${browser}'s browser may block photo uploads.`}
-          </p>
-          <p className="text-xs text-amber-700 mt-0.5">
-            {isPL ? "Otwórz w Chrome lub Safari, aby wszystko działało najlepiej." : isES
-              ? "Abre en Chrome o Safari para mejor experiencia."
-              : "Open in Chrome or Safari for the best experience."}
-          </p>
-          <div className="flex gap-2 mt-2">
-            <button
-              onClick={handleOpenExternal}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              {isPL ? "Otwórz w przeglądarce" : isES ? "Abrir en navegador" : "Open in browser"}
-            </button>
-            <button
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-amber-800 border border-amber-300 hover:bg-amber-50 transition-colors"
-            >
-              <Copy className="w-3.5 h-3.5" />
-              {isPL ? "Kopiuj link" : isES ? "Copiar link" : "Copy link"}
-            </button>
-          </div>
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[9999] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div className="w-full max-w-md rounded-3xl bg-card border border-primary/40 shadow-2xl p-6 sm:p-8 text-center">
+        <div className="mx-auto w-16 h-16 rounded-full bg-primary/15 flex items-center justify-center mb-4">
+          <AlertTriangle className="w-8 h-8 text-primary" />
         </div>
-        <button
-          onClick={() => setDismissed(true)}
-          className="p-1 text-amber-500 hover:text-amber-700 transition-colors shrink-0"
-          aria-label="Close"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <h2 className="text-2xl sm:text-3xl font-bold leading-tight text-foreground mb-3">{c.title(browser)}</h2>
+        <p className="text-base sm:text-lg text-muted-foreground mb-5">{c.body(browser)}</p>
+        <ol className="text-left space-y-3 mb-6">
+          <li className="flex gap-3 items-start rounded-xl bg-background/60 p-3">
+            <span className="shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center">1</span>
+            <span className="text-base text-foreground">{c.tip1}</span>
+          </li>
+          <li className="flex gap-3 items-start rounded-xl bg-background/60 p-3">
+            <span className="shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center">2</span>
+            <span className="text-base text-foreground">{c.tip2.split("memoryl.ink")[0]}<strong className="text-primary">memoryl.ink</strong>{c.tip2.split("memoryl.ink")[1]}</span>
+          </li>
+        </ol>
+        <div className="flex flex-col gap-3">
+          <button onClick={handleOpenExternal} className="inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-primary text-primary-foreground font-semibold text-base">
+            <ExternalLink className="w-5 h-5" />{c.open}
+          </button>
+          <button onClick={handleCopy} className="inline-flex items-center justify-center gap-2 h-12 rounded-xl border border-border bg-background text-foreground font-semibold text-base">
+            <Copy className="w-5 h-5" />{c.copy}
+          </button>
+          <button onClick={() => setDismissed(true)} className="text-sm text-muted-foreground underline mt-1">
+            {c.cont}
+          </button>
+        </div>
       </div>
     </div>
   );
