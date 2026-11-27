@@ -8,6 +8,7 @@ const EUROPE_EUR = [
 export function regionalPriceLabel(country: string | null): string | null {
   const c = (country || '').toUpperCase();
   switch (c) {
+    case 'BR': return 'R$15';
     case 'CO': return 'COP 10.055';
     case 'AR': return 'ARS 4.350';
     case 'CL': return 'CLP 3.000';

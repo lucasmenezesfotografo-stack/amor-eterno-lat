@@ -20,6 +20,7 @@ const EUROPE_EUR = [
   "CH","NO","IS","GB","AD","MC","SM","VA","LI","ME","AL","RS","BA","MK","XK",
 ];
 const PRICE_BY_COUNTRY: Record<string, string> = {
+  BR: "price_1UgPlzCGNOUldBA3A3AnSbXm",
   CO: "price_1TqyJ9CGNOUldBA3ksfCDlp8",
   AR: "price_1TfMrHCGNOUldBA3gnCzklYO",
   CL: "price_1UgPWCCGNOUldBA3T9onV0IK",
@@ -57,7 +58,7 @@ serve(async (req) => {
 
     const priceId = PRICE_BY_COUNTRY[countryCode] ??
       (EUROPE_EUR.includes(countryCode) ? EUR_PRICE : null);
-    if (!isBrazil && priceId) {
+    if (priceId) {
       try {
         const price = await stripe.prices.retrieve(priceId);
         if (price.unit_amount && price.currency) {
@@ -65,7 +66,7 @@ serve(async (req) => {
           amountInCents = price.unit_amount;
         }
       } catch (e) {
-        console.error("Regional price lookup failed, using USD:", e);
+        console.error("Regional price lookup failed, using default:", e);
       }
     }
     let appliedPromotion = null;
