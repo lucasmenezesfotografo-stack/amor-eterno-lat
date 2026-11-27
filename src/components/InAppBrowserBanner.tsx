@@ -30,14 +30,15 @@ const InAppBrowserBanner = () => {
   if (!browser || dismissed) return null;
 
   const isES = language === "es";
+  const isPL = language === "pl";
   const url = window.location.href;
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(url);
       toast({
-        title: isES ? "¡Enlace copiado!" : "Link copied!",
-        description: isES ? "Pégalo en Chrome o Safari" : "Paste it in Chrome or Safari",
+        title: isPL ? "Link skopiowany!" : isES ? "¡Enlace copiado!" : "Link copied!",
+        description: isPL ? "Wklej go w Chrome lub Safari" : isES ? "Pégalo en Chrome o Safari" : "Paste it in Chrome or Safari",
       });
     } catch {
       // Fallback
@@ -48,7 +49,7 @@ const InAppBrowserBanner = () => {
       document.execCommand("copy");
       document.body.removeChild(input);
       toast({
-        title: isES ? "¡Enlace copiado!" : "Link copied!",
+        title: isPL ? "Link skopiowany!" : isES ? "¡Enlace copiado!" : "Link copied!",
       });
     }
   };
@@ -69,12 +70,12 @@ const InAppBrowserBanner = () => {
       <div className="max-w-lg mx-auto flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <p className="text-sm text-amber-900 font-medium">
-            {isES
+            {isPL ? `Przeglądarka ${browser} może blokować przesyłanie zdjęć.` : isES
               ? `El navegador de ${browser} puede bloquear envío de fotos.`
               : `${browser}'s browser may block photo uploads.`}
           </p>
           <p className="text-xs text-amber-700 mt-0.5">
-            {isES
+            {isPL ? "Otwórz w Chrome lub Safari, aby wszystko działało najlepiej." : isES
               ? "Abre en Chrome o Safari para mejor experiencia."
               : "Open in Chrome or Safari for the best experience."}
           </p>
@@ -84,14 +85,14 @@ const InAppBrowserBanner = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              {isES ? "Abrir en navegador" : "Open in browser"}
+              {isPL ? "Otwórz w przeglądarce" : isES ? "Abrir en navegador" : "Open in browser"}
             </button>
             <button
               onClick={handleCopy}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-amber-800 border border-amber-300 hover:bg-amber-50 transition-colors"
             >
               <Copy className="w-3.5 h-3.5" />
-              {isES ? "Copiar link" : "Copy link"}
+              {isPL ? "Kopiuj link" : isES ? "Copiar link" : "Copy link"}
             </button>
           </div>
         </div>

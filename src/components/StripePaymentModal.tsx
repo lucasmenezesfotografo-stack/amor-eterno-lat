@@ -100,7 +100,7 @@ function CheckoutForm({
     });
 
     if (result.error) {
-      setError(result.error.message || (language === 'en' ? "Payment error" : "Error al procesar el pago"));
+      setError(result.error.message || (language === 'pl' ? "Błąd płatności" : language === 'en' ? "Payment error" : "Error al procesar el pago"));
       setProcessing(false);
     } else if (result.paymentIntent) {
       // Server-side verification (fallback, doesn't depend on webhook)
@@ -130,7 +130,7 @@ function CheckoutForm({
   };
 
   const formatPrice = (cents: number) =>
-    new Intl.NumberFormat(language === 'en' ? 'en-US' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it-IT' : 'es-ES', {
+    new Intl.NumberFormat(language === 'en' ? 'en-US' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it-IT' : language === 'pl' ? 'pl-PL' : 'es-ES', {
       style: "currency",
       currency: (currency || 'usd').toUpperCase(),
     }).format(cents / 100);
@@ -163,7 +163,7 @@ function CheckoutForm({
       <div className="text-center">
         <div className="text-4xl font-bold">{formatPrice(amount)}</div>
         <p className="text-zinc-400 text-sm">
-          {language === 'en' ? 'One-time payment • Lifetime access' : 'Pago único • Acceso de por vida'}
+          {language === 'pl' ? 'Jednorazowa płatność • Dożywotni dostęp' : language === 'en' ? 'One-time payment • Lifetime access' : 'Pago único • Acceso de por vida'}
         </p>
       </div>
 
@@ -212,7 +212,7 @@ function CheckoutForm({
       {/* Footer */}
       <div className="pt-3 border-t border-zinc-800 text-xs text-zinc-500 flex justify-center gap-4">
         <span className="flex items-center gap-1">
-          <CreditCard className="h-4 w-4" /> {language === 'en' ? 'Cards' : 'Tarjetas'}
+          <CreditCard className="h-4 w-4" /> {language === 'pl' ? 'Karty' : language === 'en' ? 'Cards' : 'Tarjetas'}
         </span>
         <span>Apple Pay</span>
         <span>Google Pay</span>
@@ -266,7 +266,7 @@ export function StripePaymentModal({
   const options: StripeElementsOptions = {
     clientSecret,
     appearance,
-    locale: (language === 'en' ? 'en' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it' : 'es') as any,
+    locale: (language === 'en' ? 'en' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it' : language === 'pl' ? 'pl' : 'es') as any,
   };
 
   return (
@@ -291,7 +291,7 @@ export function StripePaymentModal({
             <Lock className="mx-auto mb-3 h-10 w-10 text-purple-400" />
             <h2 className="text-2xl font-bold">{t('stripe.title')}</h2>
             <p className="text-zinc-400 text-sm">
-              {language === 'en' ? 'Activate your personalized gift page' : 'Activa tu página de regalo personalizada'}
+              {language === 'pl' ? 'Aktywuj swoją spersonalizowaną stronę prezentu' : language === 'en' ? 'Activate your personalized gift page' : 'Activa tu página de regalo personalizada'}
             </p>
           </div>
 

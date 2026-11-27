@@ -1,5 +1,5 @@
 import { parseISO, format } from "date-fns";
-import { es, enUS, ptBR, it as itLocale } from "date-fns/locale";
+import { es, enUS, ptBR, it as itLocale, pl as plLocale } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { Heart, Download, Loader2, Calendar, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -90,10 +90,10 @@ const RegaloPage = () => {
   const [musicActivated, setMusicActivated] = useState(false);
   const [showMusicOverlay, setShowMusicOverlay] = useState(false);
 
-  const localeMap = { es, en: enUS, pt: ptBR, it: itLocale } as const;
+  const localeMap = { es, en: enUS, pt: ptBR, it: itLocale, pl: plLocale } as const;
   const dateLocale = localeMap[language] || es;
-  const songLabel = language === 'en' ? "Our Song" : language === 'pt' ? "Nossa Música" : language === 'it' ? "La Nostra Canzone" : "Nuestra Canción";
-  const shareDesc = language === 'en' ? "Check out our love page ❤️" : language === 'pt' ? "Veja nossa página de amor ❤️" : language === 'it' ? "Guarda la nostra pagina d'amore ❤️" : "Mira nuestra página de amor ❤️";
+  const songLabel = language === 'en' ? "Our Song" : language === 'pt' ? "Nossa Música" : language === 'it' ? "La Nostra Canzone" : language === 'pl' ? "Nasza piosenka" : "Nuestra Canción";
+  const shareDesc = language === 'en' ? "Check out our love page ❤️" : language === 'pt' ? "Veja nossa página de amor ❤️" : language === 'it' ? "Guarda la nostra pagina d'amore ❤️" : language === 'pl' ? "Zobacz naszą stronę miłości ❤️" : "Mira nuestra página de amor ❤️";
   const regaloUrl = pageData ? `https://memoryl.ink/regalo/${encodeURIComponent(pageData.slug)}` : "";
 
   useEffect(() => {
@@ -222,7 +222,7 @@ const RegaloPage = () => {
   const formatDateString = (dateStr: string) => {
     const date = parseISO(dateStr);
     const fmt = language === 'en' ? "MMMM d, yyyy"
-      : language === 'it' ? "d MMMM yyyy"
+      : (language === 'it' || language === 'pl') ? "d MMMM yyyy"
       : "d 'de' MMMM 'de' yyyy";
     return format(date, fmt, { locale: dateLocale });
   };

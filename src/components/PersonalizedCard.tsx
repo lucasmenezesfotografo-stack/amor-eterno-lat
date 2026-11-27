@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { QRCodeSVG } from "qrcode.react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { es, enUS } from "date-fns/locale";
+import { es, enUS, pl } from "date-fns/locale";
 import ShareButtons from "@/components/ShareButtons";
 import FontSelector, { fontOptions, serifFontOptions, FontOption } from "@/components/FontSelector";
 import NamePositionSelector, { NamePosition } from "@/components/NamePositionSelector";
@@ -50,7 +50,7 @@ const PersonalizedCard = ({ person1, person2, qrUrl, photoUrl, startDate }: Pers
   const [namesPosition, setNamesPosition] = useState<NamePosition>("center");
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const dateLocale = language === 'en' ? enUS : es;
+  const dateLocale = language === 'en' ? enUS : language === 'pl' ? pl : es;
   const formattedDate = startDate 
     ? format(startDate, "dd.MM.yyyy", { locale: dateLocale })
     : "";
@@ -737,7 +737,7 @@ const PersonalizedCard = ({ person1, person2, qrUrl, photoUrl, startDate }: Pers
         <ShareButtons 
           url={qrUrl}
           title={`${person1} & ${person2} - Memory Link`}
-          description={language === 'en' ? "Check out our love page ❤️" : "Mira nuestra página de amor ❤️"}
+          description={language === 'pl' ? "Zobacz naszą stronę miłości ❤️" : language === 'en' ? "Check out our love page ❤️" : "Mira nuestra página de amor ❤️"}
         />
       </div>
     </motion.div>

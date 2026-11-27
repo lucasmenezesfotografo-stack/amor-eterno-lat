@@ -24,6 +24,7 @@ const DemoPage = () => {
     es: `Mi querido Miguel,\n\nCada día a tu lado es un regalo que atesoro con todo mi corazón. Desde aquel 15 de junio cuando nuestros caminos se cruzaron, supe que mi vida había cambiado para siempre.\n\nEres mi mejor amigo, mi confidente, mi compañero de aventuras. Contigo he aprendido que el amor verdadero no es perfecto, sino real.\n\nGracias por elegirme cada día, por amarme como soy, por hacer de nuestra historia algo tan hermoso.\n\nTe amo más allá de las palabras,\nSofía ❤️`,
     pt: `Meu querido Miguel,\n\nCada dia ao seu lado é um presente que guardo com todo o meu coração. Desde aquele 15 de junho em que nossos caminhos se cruzaram, soube que minha vida havia mudado para sempre.\n\nVocê é meu melhor amigo, meu confidente, meu parceiro de aventuras. Com você aprendi que o amor verdadeiro não é perfeito, mas real.\n\nObrigada por me escolher todos os dias, por me amar como sou, por tornar nossa história tão linda.\n\nAmo você além das palavras,\nSofía ❤️`,
     it: `Mio caro Miguel,\n\nOgni giorno al tuo fianco è un regalo che custodisco con tutto il cuore. Da quel 15 giugno in cui le nostre strade si sono incrociate, ho capito che la mia vita era cambiata per sempre.\n\nSei il mio migliore amico, il mio confidente, il mio compagno di avventure. Con te ho imparato che il vero amore non è perfetto, ma reale.\n\nGrazie per scegliermi ogni giorno, per amarmi come sono, per rendere la nostra storia così bella.\n\nTi amo oltre le parole,\nSofía ❤️`,
+    pl: `Mój kochany Miguelu,\n\nKażdy dzień u Twojego boku to prezent, który pielęgnuję całym sercem. Od tego 15 czerwca, kiedy nasze drogi się skrzyżowały, wiedziałam, że moje życie zmieniło się na zawsze.\n\nJesteś moim najlepszym przyjacielem, powiernikiem i towarzyszem przygód. Przy Tobie nauczyłam się, że prawdziwa miłość nie jest idealna, ale prawdziwa.\n\nDziękuję, że wybierasz mnie każdego dnia, że kochasz mnie taką, jaka jestem, i że nasza historia jest tak piękna.\n\nKocham Cię ponad wszystkie słowa,\nSofía ❤️`,
   };
 
   // Demo couple data
@@ -86,7 +87,7 @@ const DemoPage = () => {
 
   // Format date according to language
   const formatDate = (date: Date) => {
-    const localeTag = language === 'en' ? 'en-US' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it-IT' : 'es-ES';
+    const localeTag = language === 'en' ? 'en-US' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it-IT' : language === 'pl' ? 'pl-PL' : 'es-ES';
     return date.toLocaleDateString(localeTag, {
       day: "numeric",
       month: "long",
@@ -94,7 +95,7 @@ const DemoPage = () => {
     });
   };
 
-  const shareDesc = language === 'en' ? "Check out our love page ❤️" : language === 'pt' ? "Veja nossa página de amor ❤️" : language === 'it' ? "Guarda la nostra pagina d'amore ❤️" : "Mira nuestra página de amor ❤️";
+  const shareDesc = language === 'en' ? "Check out our love page ❤️" : language === 'pt' ? "Veja nossa página de amor ❤️" : language === 'it' ? "Guarda la nostra pagina d'amore ❤️" : language === 'pl' ? "Zobacz naszą stronę miłości ❤️" : "Mira nuestra página de amor ❤️";
 
   return (
     <main className="min-h-screen bg-background">

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { format, setMonth, setYear, getMonth, getYear } from "date-fns";
-import { es, enUS, ptBR, it } from "date-fns/locale";
+import { es, enUS, ptBR, it, pl } from "date-fns/locale";
 import type { Locale } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -34,6 +34,7 @@ const LOCALES: Record<string, Locale> = {
   en: enUS,
   pt: ptBR,
   it,
+  pl,
 };
 
 const MONTH_LABEL: Record<string, string> = {
@@ -41,6 +42,7 @@ const MONTH_LABEL: Record<string, string> = {
   en: "Month",
   pt: "Mês",
   it: "Mese",
+  pl: "Miesiąc",
 };
 
 const YEAR_LABEL: Record<string, string> = {
@@ -48,6 +50,7 @@ const YEAR_LABEL: Record<string, string> = {
   en: "Year",
   pt: "Ano",
   it: "Anno",
+  pl: "Rok",
 };
 
 const DATE_FORMAT: Record<string, string> = {
@@ -55,6 +58,7 @@ const DATE_FORMAT: Record<string, string> = {
   en: "EEEE, MMMM d, yyyy",
   pt: "EEEE, d 'de' MMMM 'de' yyyy",
   it: "EEEE, d MMMM yyyy",
+  pl: "EEEE, d MMMM yyyy",
 };
 
 const DatePickerWithYearMonth = ({

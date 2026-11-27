@@ -17,7 +17,7 @@ import DatePickerWithYearMonth from "@/components/DatePickerWithYearMonth";
 import PersonalizedCard from "@/components/PersonalizedCard";
 import QuickRegister from "@/components/QuickRegister";
 import { format } from "date-fns";
-import { es, enUS, ptBR, it } from "date-fns/locale";
+import { es, enUS, ptBR, it, pl } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/original-client";
 import type { User, Session } from "@supabase/supabase-js";
 import { useLanguage, LanguageToggle } from "@/hooks/use-language";
@@ -61,7 +61,7 @@ const withPhotoPosition = (url: string, position: number) => {
 
 const CrearPage = () => {
   const { t, language, country } = useLanguage();
-  const dateLocale = language === 'en' ? enUS : es;
+  const dateLocale = language === 'en' ? enUS : language === 'pl' ? pl : es;
   
   const steps = [
     { id: 1, title: t('crear.step1.title'), icon: Heart, description: t('crear.step1.desc') },
@@ -584,27 +584,29 @@ const CrearPage = () => {
   const handleGenerateAILetter = () => {
     setIsGeneratingLetter(true);
 
-    const localeMap = { es, en: enUS, pt: ptBR, it } as const;
+    const localeMap = { es, en: enUS, pt: ptBR, it, pl } as const;
     const dateFmt = {
       es: "d 'de' MMMM 'de' yyyy",
       en: "MMMM d, yyyy",
       pt: "d 'de' MMMM 'de' yyyy",
       it: "d MMMM yyyy",
+      pl: "d MMMM yyyy",
     } as const;
     const fallbackDate = {
       es: 'en que nos conocimos',
       en: 'we met',
       pt: 'em que nos conhecemos',
       it: 'in cui ci siamo conosciuti',
+      pl: 'w którym się poznaliśmy',
     } as const;
 
-    const lang = (language as 'es' | 'en' | 'pt' | 'it');
+    const lang = (language as 'es' | 'en' | 'pt' | 'it' | 'pl');
     const loc = localeMap[lang] || es;
     const formattedDate = formData.startDate
       ? format(formData.startDate, dateFmt[lang] || dateFmt.es, { locale: loc })
       : fallbackDate[lang] || fallbackDate.es;
 
-    const templatesByLang: Record<'es' | 'en' | 'pt' | 'it', string[]> = {
+    const templatesByLang: Record<'es' | 'en' | 'pt' | 'it' | 'pl', string[]> = {
       es: [
         `Mi amor ${formData.person2},\n\nDesde el día ${formattedDate}, mi vida cobró un nuevo significado.\n\nCada momento a tu lado es un regalo que guardo en el corazón. Me haces querer ser una mejor persona cada día, y contigo descubrí el verdadero significado del amor.\n\nGracias por elegir construir esta historia conmigo. Prometo seguir amándote con la misma intensidad de siempre.\n\nCon todo mi amor,\n${formData.person1}`,
         `${formData.person2}, mi gran amor,\n\nLas palabras parecen pequeñas para describir lo que siento por ti. Desde ${formattedDate}, cada día es una nueva aventura.\n\nEres mi paz en medio del caos, mi sonrisa en las mañanas difíciles, y mi certeza de que el amor verdadero existe.\n\nQue podamos construir mil memorias más juntos.\n\nTe amo infinitamente,\n${formData.person1}`,
@@ -620,6 +622,10 @@ const CrearPage = () => {
       it: [
         `Amore mio ${formData.person2},\n\nDal ${formattedDate}, la mia vita ha preso un nuovo significato.\n\nOgni momento al tuo fianco è un regalo che custodisco nel cuore. Mi fai voler essere una persona migliore ogni giorno, e con te ho scoperto il vero significato dell'amore.\n\nGrazie per aver scelto di costruire questa storia con me. Prometto di continuare ad amarti con la stessa intensità di sempre.\n\nCon tutto il mio amore,\n${formData.person1}`,
         `${formData.person2}, mio grande amore,\n\nLe parole sembrano piccole per descrivere ciò che provo per te. Dal ${formattedDate}, ogni giorno è una nuova avventura.\n\nSei la mia pace nel caos, il mio sorriso nelle mattine difficili, e la mia certezza che il vero amore esiste.\n\nChe possiamo costruire mille ricordi in più insieme.\n\nTi amo infinitamente,\n${formData.person1}`,
+      ],
+      pl: [
+        `Moja miłości, ${formData.person2},\n\nOd ${formattedDate} moje życie nabrało nowego znaczenia.\n\nKażda chwila u Twojego boku to prezent, który noszę w sercu. Sprawiasz, że każdego dnia chcę być lepszym człowiekiem, a z Tobą odkryłem(-am) prawdziwe znaczenie miłości.\n\nDziękuję, że chcesz budować tę historię ze mną. Obiecuję kochać Cię zawsze z tą samą siłą.\n\nZ całą moją miłością,\n${formData.person1}`,
+        `${formData.person2}, moja największa miłości,\n\nSłowa wydają się zbyt małe, by opisać, co do Ciebie czuję. Od ${formattedDate} każdy dzień jest nową przygodą.\n\nJesteś moim spokojem pośród chaosu, moim uśmiechem w trudne poranki i dowodem na to, że prawdziwa miłość istnieje.\n\nObyśmy stworzyli razem jeszcze tysiąc wspomnień.\n\nKocham Cię bez końca,\n${formData.person1}`,
       ],
     };
 
@@ -732,7 +738,7 @@ if (isCheckingAuth || isRestoring) {
                     <div>
                       <p className="text-sm text-muted-foreground">{t('crear.form.date.started')}</p>
                       <p className="text-lg font-semibold text-foreground">
-                        {format(formData.startDate, language === 'en' ? "MMMM d, yyyy" : "d 'de' MMMM, yyyy", { locale: dateLocale })}
+                        {format(formData.startDate, language === 'pl' ? "d MMMM yyyy" : language === 'en' ? "MMMM d, yyyy" : "d 'de' MMMM, yyyy", { locale: dateLocale })}
                       </p>
                     </div>
                   </div>
@@ -828,7 +834,7 @@ if (isCheckingAuth || isRestoring) {
                     )}>
                       <div className="text-center">
                         <p className="text-lg font-display font-semibold text-white drop-shadow-lg">
-                          {formData.person1 || (language === 'en' ? "You" : "Tu")} & {formData.person2 || (language === 'en' ? "Your love" : "Tu amor")}
+                          {formData.person1 || (language === 'pl' ? "Ty" : language === 'en' ? "You" : "Tu")} & {formData.person2 || (language === 'pl' ? "Twoja miłość" : language === 'en' ? "Your love" : "Tu amor")}
                         </p>
                       </div>
                     </div>

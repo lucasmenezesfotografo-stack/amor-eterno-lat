@@ -168,7 +168,7 @@ const IndexContent = () => {
                       </div>
                       <h3 className="text-lg font-bold text-foreground">Sofía & Miguel</h3>
                       <p className="text-xs text-muted-foreground">
-                        {language === 'es' ? 'Nuestra historia de amor' : 'Our love story'}
+                        {language === 'pl' ? 'Nasza historia miłosna' : language === 'es' ? 'Nuestra historia de amor' : 'Our love story'}
                       </p>
                     </div>
                     <div className="bg-white rounded-xl p-3 mb-4 mx-auto w-fit">
@@ -179,7 +179,7 @@ const IndexContent = () => {
                       </div>
                     </div>
                     <p className="text-center text-xs text-muted-foreground">
-                      {language === 'es' ? 'Escanea para descubrir' : 'Scan to discover'}
+                      {language === 'pl' ? 'Zeskanuj i odkryj' : language === 'es' ? 'Escanea para descubrir' : 'Scan to discover'}
                     </p>
                   </div>
                 </motion.div>
@@ -202,11 +202,11 @@ const IndexContent = () => {
                             <div className="flex gap-1 mt-2">
                               <div className="bg-card/80 rounded px-1.5 py-0.5 text-center">
                                 <p className="text-[8px] font-bold text-primary">3</p>
-                                <p className="text-[6px] text-muted-foreground">{language === 'es' ? 'años' : 'years'}</p>
+                                <p className="text-[6px] text-muted-foreground">{language === 'pl' ? 'lata' : language === 'es' ? 'años' : 'years'}</p>
                               </div>
                               <div className="bg-card/80 rounded px-1.5 py-0.5 text-center">
                                 <p className="text-[8px] font-bold text-primary">6</p>
-                                <p className="text-[6px] text-muted-foreground">{language === 'es' ? 'meses' : 'months'}</p>
+                                <p className="text-[6px] text-muted-foreground">{language === 'pl' ? 'mies.' : language === 'es' ? 'meses' : 'months'}</p>
                               </div>
                             </div>
                           </div>
@@ -226,7 +226,7 @@ const IndexContent = () => {
                     <div className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-emerald-500" />
                       <span className="text-xs font-medium text-emerald-400">
-                        {language === 'es' ? '¡Página activa!' : 'Page active!'}
+                        {language === 'pl' ? 'Strona aktywna!' : language === 'es' ? '¡Página activa!' : 'Page active!'}
                       </span>
                     </div>
                   </div>

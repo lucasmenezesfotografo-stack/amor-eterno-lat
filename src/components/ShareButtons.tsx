@@ -16,8 +16,8 @@ const ShareButtons = ({ url, title, description }: ShareButtonsProps) => {
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
-  const defaultTitle = language === 'en' ? "Check out our love page" : "Mira nuestra página de amor";
-  const defaultDesc = language === 'en' ? "I'm sharing something special ❤️" : "Te comparto algo especial ❤️";
+  const defaultTitle = language === 'pl' ? "Zobacz naszą stronę miłości" : language === 'en' ? "Check out our love page" : "Mira nuestra página de amor";
+  const defaultDesc = language === 'pl' ? "Dzielę się czymś wyjątkowym ❤️" : language === 'en' ? "I'm sharing something special ❤️" : "Te comparto algo especial ❤️";
   
   const shareTitle = title || defaultTitle;
   const shareDesc = description || defaultDesc;

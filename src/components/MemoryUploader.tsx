@@ -40,7 +40,9 @@ const MemoryUploader = ({
       if (isInApp) {
         toast({
           title: t('memories.error.title'),
-          description: language === 'es'
+          description: language === 'pl'
+            ? 'Przeglądarka aplikacji może blokować wybór zdjęć. Otwórz w Chrome lub Safari.'
+            : language === 'es'
             ? 'El navegador de la app puede bloquear la selección de fotos. Abre en Chrome o Safari.'
             : "This app's browser may block photo selection. Open in Chrome or Safari.",
           variant: "destructive",
