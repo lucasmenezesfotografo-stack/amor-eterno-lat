@@ -1730,9 +1730,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     if (cachedCountry) {
       applyCountry(cachedCountry);
-      return;
     }
 
+    // Revalidate on every visit: a cached country must not override the current IP.
     const controller = new AbortController();
     (async () => {
       try {
