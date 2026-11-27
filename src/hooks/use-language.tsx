@@ -1,3 +1,4 @@
+import { localizePrice } from '@/lib/regional-pricing';
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 export type Language = 'es' | 'en' | 'pt' | 'it' | 'pl';
@@ -1780,7 +1781,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const brVal = translations.pt[brKey];
       if (brVal) return brVal;
     }
-    return translations[language][key] || translations.es[key] || key;
+    const raw = translations[language][key] || translations.es[key] || key;
+    return localizePrice(raw, country);
   };
 
   return (

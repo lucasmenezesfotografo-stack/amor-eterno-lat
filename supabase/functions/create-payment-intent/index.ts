@@ -14,6 +14,20 @@ const corsHeaders = {
 const USD_AMOUNT = 300;
 const BRL_AMOUNT = 1500;
 
+// Country-specific Stripe prices (amount + currency read from Stripe).
+const EUROPE_EUR = [
+  "AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PT","RO","SK","SI","ES","SE",
+  "CH","NO","IS","GB","AD","MC","SM","VA","LI","ME","AL","RS","BA","MK","XK",
+];
+const PRICE_BY_COUNTRY: Record<string, string> = {
+  CO: "price_1TqyJ9CGNOUldBA3ksfCDlp8",
+  AR: "price_1TfMrHCGNOUldBA3gnCzklYO",
+  CL: "price_1UgPWCCGNOUldBA3T9onV0IK",
+  PL: "price_1UgPYyCGNOUldBA3qO89yNFu",
+  MX: "price_1UgPi0CGNOUldBA3T9JKVbnw",
+};
+const EUR_PRICE = "price_1UgPjCCGNOUldBA3po7mcKUr";
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -40,6 +54,20 @@ serve(async (req) => {
 
     let currency = isBrazil ? "brl" : "usd";
     let amountInCents = isBrazil ? BRL_AMOUNT : USD_AMOUNT;
+
+    const priceId = PRICE_BY_COUNTRY[countryCode] ??
+      (EUROPE_EUR.includes(countryCode) ? EUR_PRICE : null);
+    if (!isBrazil && priceId) {
+      try {
+        const price = await stripe.prices.retrieve(priceId);
+        if (price.unit_amount && price.currency) {
+          currency = price.currency;
+          amountInCents = price.unit_amount;
+        }
+      } catch (e) {
+        console.error("Regional price lookup failed, using USD:", e);
+      }
+    }
     let appliedPromotion = null;
 
     if (promotionCode?.trim()) {

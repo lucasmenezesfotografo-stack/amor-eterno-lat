@@ -133,7 +133,7 @@ function CheckoutForm({
     new Intl.NumberFormat(language === 'en' ? 'en-US' : language === 'pt' ? 'pt-BR' : language === 'it' ? 'it-IT' : language === 'pl' ? 'pl-PL' : 'es-ES', {
       style: "currency",
       currency: (currency || 'usd').toUpperCase(),
-    }).format(cents / 100);
+    }).format(['clp','jpy','krw','pyg','vnd'].includes((currency || 'usd').toLowerCase()) ? cents : cents / 100);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
