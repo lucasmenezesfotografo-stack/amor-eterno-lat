@@ -8,6 +8,13 @@
       "when": 1795786295999,
       "tag": "0000_tighten_gift_pages_and_photos",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795788860568,
+      "tag": "0001_restrict_subscription_reads",
+      "breakpoints": true
     }
   ]
 }
