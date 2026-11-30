@@ -1,3 +1,4 @@
+import { regionalPriceLabel } from "@/lib/regional-pricing";
 import { StripePaymentModal } from "@/components/StripePaymentModal";
 import { compressImage } from "@/lib/image-compression";
 import { useState, useRef, useMemo, useCallback, useEffect } from "react";
@@ -1085,7 +1086,7 @@ if (isCheckingAuth || isRestoring) {
   ) : (
     <>
       <CreditCard className="w-5 h-5" />
-      {t('crear.payment.button')} {paymentCurrency === 'brl' ? `R$${(paymentAmount / 100).toFixed(2).replace('.', ',')}` : `$${(paymentAmount / 100).toFixed(2)} USD`}
+      {t('crear.payment.button')} {regionalPriceLabel(country) ?? (paymentCurrency === 'brl' ? `R$${(paymentAmount / 100).toFixed(2).replace('.', ',')}` : `$${(paymentAmount / 100).toFixed(2)} USD`)}
     </>
   )}
 </Button>
