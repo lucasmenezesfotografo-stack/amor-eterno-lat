@@ -31,3 +31,6 @@ describe('Country prices', () => {
     assert.equal(regionalPriceLabel('US'), null);
   });
 });
+import { regionalPriceLabel as _vePrice } from "../src/lib/regional-pricing";
+import { test as _t, expect as _e } from "bun:test";
+_t("Venezuela shows 3 USDT", () => { _e(_vePrice("VE")).toBe("3 USDT"); });

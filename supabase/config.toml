@@ -26,3 +26,6 @@ verify_jwt = false
 
 [functions.cleanup-expired-drafts]
 verify_jwt = false
+
+[functions.verify-usdt-payment]
+verify_jwt = false

@@ -14,6 +14,7 @@ export function regionalPriceLabel(country: string | null): string | null {
     case 'CL': return 'CLP 3.000';
     case 'PL': return '13 zł';
     case 'MX': return 'MX$60';
+    case 'VE': return '3 USDT';
   }
   return EUROPE_EUR.includes(c) ? '3 €' : null;
 }

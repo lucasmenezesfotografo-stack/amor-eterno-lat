@@ -196,6 +196,33 @@ export type Database = {
         }
         Relationships: []
       }
+      usdt_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          from_address: string | null
+          gift_page_id: string
+          id: string
+          tx_hash: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          from_address?: string | null
+          gift_page_id: string
+          id?: string
+          tx_hash: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          from_address?: string | null
+          gift_page_id?: string
+          id?: string
+          tx_hash?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

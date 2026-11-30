@@ -1,6 +1,7 @@
 import { supabase as cloudSupabase } from "@/integrations/supabase/client";
 import { regionalPriceLabel } from "@/lib/regional-pricing";
 import { StripePaymentModal } from "@/components/StripePaymentModal";
+import { UsdtPaymentModal } from "@/components/UsdtPaymentModal";
 import { compressImage } from "@/lib/image-compression";
 import { useState, useRef, useMemo, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -118,6 +119,7 @@ const CrearPage = () => {
   // Payment and activation states
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const [usdtModalOpen, setUsdtModalOpen] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
  
   
@@ -339,6 +341,12 @@ const CrearPage = () => {
       // 1. Save the gift page first
       const giftPage = await saveGiftPage();
       if (!giftPage) return;
+
+      // Venezuela pays in USDT (BEP20) instead of card.
+      if ((country || '').toUpperCase() === 'VE') {
+        setUsdtModalOpen(true);
+        return;
+      }
 
       // 2. Call edge function with optional promotion code
       // Regional Stripe prices live in the Lovable Cloud function (same Stripe account).
@@ -1324,7 +1332,22 @@ if (isCheckingAuth || isRestoring) {
         />
       )}
 
-  
+      {usdtModalOpen && savedGiftPageId && (
+        <UsdtPaymentModal
+          open={usdtModalOpen}
+          giftPageId={savedGiftPageId}
+          onClose={() => setUsdtModalOpen(false)}
+          onPaid={() => {
+            setUsdtModalOpen(false);
+            setQrGenerated(true);
+            setShowPaymentOptions(false);
+            toast({
+              title: t('toast.payment.success'),
+              description: t('toast.payment.success.desc'),
+            });
+          }}
+        />
+      )}
     </main>
   );
 };

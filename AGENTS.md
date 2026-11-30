@@ -1,3 +1,4 @@
 ## Regional pricing
 - Keep display prices country-based, independently of the selected language, and revalidate cached countries against IP on each visit; this keeps copy aligned with the existing country-based payment flow.
 - Run `bun test tests/regional-pricing.test.ts` for regional price changes; these tests cover the configured market amounts without changing backend behavior.- Create PaymentIntents through the Lovable Cloud `create-payment-intent` function (same Stripe account, has regional price IDs); gift pages, verification and webhook stay in the original project.
+- Venezuela (VE) pays 3 USDT on BEP20 to the owner's wallet instead of Stripe; the Cloud `verify-usdt-payment` function checks the tx on BSC (amount, wallet, confirmations, after page creation, unique hash in `usdt_payments`) and activates the page in the original backend via `ORIGINAL_SUPABASE_SERVICE_ROLE_KEY`; this avoids manual approval.

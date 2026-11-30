@@ -15,6 +15,13 @@
       "when": 1795788860568,
       "tag": "0001_restrict_subscription_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796064944817,
+      "tag": "0002_usdt_payments",
+      "breakpoints": true
     }
   ]
 }
