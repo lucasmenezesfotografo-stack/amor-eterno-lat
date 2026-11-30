@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Copy, Check, Loader2, X, AlertTriangle } from "lucide-react";
-import { supabase as cloudSupabase } from "@/integrations/supabase/client";
+import { supabase as originalSupabase } from "@/integrations/supabase/original-client";
 import { useLanguage } from "@/hooks/use-language";
 
 export const USDT_WALLET = "0xCD63e5c94C09857ea2E151B5B3c3ce2ffB855e12";
@@ -31,7 +31,7 @@ export function UsdtPaymentModal({ open, giftPageId, onClose, onPaid }: Props) {
   const verify = async () => {
     setBusy(true); setMsg(null);
     try {
-      const { data, error } = await cloudSupabase.functions.invoke("verify-usdt-payment", { body: { giftPageId, txHash: hash.trim() } });
+      const { data, error } = await originalSupabase.functions.invoke("verify-usdt-payment", { body: { giftPageId, txHash: hash.trim() } });
       const res = (data ?? (error && "context" in error ? await (error as { context: Response }).context.json().catch(() => null) : null)) as { status?: string; error?: string } | null;
       if (res?.status === "paid") return onPaid();
       if (res?.status === "pending") return setMsg(c.pending);
