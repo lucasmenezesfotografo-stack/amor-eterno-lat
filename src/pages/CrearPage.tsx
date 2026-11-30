@@ -1,3 +1,4 @@
+import { supabase as cloudSupabase } from "@/integrations/supabase/client";
 import { regionalPriceLabel } from "@/lib/regional-pricing";
 import { StripePaymentModal } from "@/components/StripePaymentModal";
 import { compressImage } from "@/lib/image-compression";
@@ -340,7 +341,8 @@ const CrearPage = () => {
       if (!giftPage) return;
 
       // 2. Call edge function with optional promotion code
-      const { data, error } = await supabase.functions.invoke(
+      // Regional Stripe prices live in the Lovable Cloud function (same Stripe account).
+      const { data, error } = await cloudSupabase.functions.invoke(
         'create-payment-intent',
         {
           body: {
