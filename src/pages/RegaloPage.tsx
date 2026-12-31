@@ -1,7 +1,7 @@
 import { parseISO, format } from "date-fns";
 import { es, enUS, ptBR, it as itLocale, pl as plLocale } from "date-fns/locale";
 import { motion } from "framer-motion";
-import { Heart, Download, Loader2, Calendar, Youtube, Sparkles, ArrowRight } from "lucide-react";
+import { Heart, Download, Loader2, Calendar, Youtube, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import RelationshipCounter from "@/components/RelationshipCounter";
 import LoveLetter from "@/components/LoveLetter";
@@ -17,6 +17,7 @@ import { romanticTracks } from "@/components/SoundtrackSelector";
 import { cn } from "@/lib/utils";
 import { useLanguage, FooterLanguageToggle, LanguageProvider } from "@/hooks/use-language";
 import { ISADORA_GIFT_SLUG, localizeIsadoraGift, giftInvitation } from "@/lib/isadora-gift";
+import memoryLinkLogo from "@/assets/memory-link-logo.png";
 
 interface Memory {
   imageUrl: string;
@@ -402,19 +403,41 @@ const GiftPageContent = () => {
       {/* QR Code Download Section */}
       {pageData.slug === ISADORA_GIFT_SLUG && (
         <section className="px-4 pb-12 sm:pb-16" aria-label={giftInvitation[language].title}>
-          <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-6 text-center sm:p-10">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">
-              <Sparkles className="h-6 w-6" aria-hidden="true" />
+          <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[1.75rem] border border-paper-warm bg-paper text-[hsl(var(--text-primary))] shadow-elevated">
+            <div className="flex items-center justify-between gap-4 border-b border-romantic-blush/20 px-6 py-4 sm:px-10 sm:py-5">
+              <div className="flex items-center gap-2.5">
+                <img src={memoryLinkLogo} alt="" className="h-8 w-8 object-contain" />
+                <span className="text-xs font-semibold tracking-[0.16em]">MEMORY LINK</span>
+              </div>
+              <span className="text-[10px] tracking-[0.1em] text-[hsl(var(--text-secondary))] sm:text-xs">memoryl.ink</span>
             </div>
-            <h2 className="font-display text-2xl font-semibold sm:text-3xl">{giftInvitation[language].title}</h2>
-            <p className="mx-auto mb-6 mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{giftInvitation[language].description}</p>
-            <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal px-6 py-3 sm:w-auto">
-              <Link to="/crear">
-                <Heart className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {giftInvitation[language].action}
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
-            </Button>
+            <div className="grid md:grid-cols-[1.1fr_1fr]">
+              <div className="order-2 flex flex-col justify-center px-6 pb-8 pt-2 sm:px-10 sm:pb-10 md:order-1 md:py-12 md:pr-4">
+                <div className="mb-5 h-px w-10 bg-romantic-rose/60" aria-hidden="true" />
+                <h2 className="max-w-sm font-display text-[2.35rem] font-medium leading-[1.08] tracking-[-0.025em] sm:text-[2.75rem]">{giftInvitation[language].title}</h2>
+                <p className="mb-7 mt-4 max-w-sm text-sm leading-relaxed text-[hsl(var(--text-secondary))]">{giftInvitation[language].description}</p>
+                <Button asChild size="lg" className="group h-auto min-h-12 w-full justify-between gap-4 whitespace-normal rounded-xl bg-romantic-rose px-5 py-3.5 text-left text-paper shadow-none hover:scale-100 hover:bg-romantic-rose/90 sm:w-fit sm:min-w-56">
+                  <Link to="/crear">
+                    {giftInvitation[language].action}
+                    <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+              <div className="relative order-1 flex min-h-[235px] items-center justify-center overflow-hidden px-6 py-7 sm:min-h-[270px] md:order-2 md:min-h-[380px] md:px-8" aria-hidden="true">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--romantic-soft))_0%,transparent_72%)]" />
+                <div className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-romantic-blush/20 sm:h-60 sm:w-60" />
+                {pageData.memories?.[0]?.imageUrl && (
+                  <div className="absolute left-[calc(50%-100px)] top-[calc(50%-80px)] w-32 -rotate-[12deg] border border-romantic-blush/15 bg-paper-warm p-2 pb-6 shadow-elevated sm:left-[calc(50%-110px)] sm:w-40 md:left-5 md:top-[calc(50%-110px)]">
+                    <img src={pageData.memories[0].imageUrl} alt="" className="aspect-[4/5] w-full object-cover object-[center_30%]" loading="lazy" />
+                  </div>
+                )}
+                <div className="relative ml-12 w-36 rotate-[7deg] border border-romantic-blush/15 bg-paper p-2.5 shadow-elevated sm:w-44 md:ml-8 md:w-48 md:p-3">
+                  <img src={pageData.cover_photo_url || defaultCoverPhoto} alt="" className="aspect-[4/5] w-full object-cover object-[center_30%]" loading="lazy" />
+                  <p className="pb-1 pt-3 text-center font-display text-lg italic leading-tight text-[hsl(var(--text-primary))] sm:text-xl">{pageData.your_name} <span className="text-romantic-rose">&</span> {pageData.partner_name}</p>
+                  <div className="mx-auto mb-2 mt-1 h-px w-6 bg-romantic-blush/50" />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       )}
