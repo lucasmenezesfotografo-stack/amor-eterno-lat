@@ -1705,7 +1705,7 @@ function detectBrowserLanguage(): Language {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, preferCountry = false }: { children: ReactNode; preferCountry?: boolean }) {
   const [language, setLanguageState] = useState<Language>(() => detectBrowserLanguage());
   const [country, setCountry] = useState<string | null>(() => localStorage.getItem(COUNTRY_KEY));
 
@@ -1719,7 +1719,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         setCountry(c);
         localStorage.setItem(COUNTRY_KEY, c);
       }
-      if (!manuallySet) {
+      if (!manuallySet || preferCountry) {
         const lang = languageFromCountry(c);
         if (lang) {
           setLanguageState(lang);
@@ -1746,7 +1746,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       }
     })();
     return () => controller.abort();
-  }, []);
+  }, [preferCountry]);
 
   useEffect(() => {
     document.documentElement.lang = language;

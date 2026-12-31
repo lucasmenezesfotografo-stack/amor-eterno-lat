@@ -1,7 +1,7 @@
 import { parseISO, format } from "date-fns";
 import { es, enUS, ptBR, it as itLocale, pl as plLocale } from "date-fns/locale";
 import { motion } from "framer-motion";
-import { Heart, Download, Loader2, Calendar, Youtube } from "lucide-react";
+import { Heart, Download, Loader2, Calendar, Youtube, Sparkles, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import RelationshipCounter from "@/components/RelationshipCounter";
 import LoveLetter from "@/components/LoveLetter";
@@ -11,15 +11,17 @@ import ShareButtons from "@/components/ShareButtons";
 import MemoryGallery from "@/components/MemoryGallery";
 import { QRCodeSVG } from "qrcode.react";
 import { useRef, useEffect, useState, useCallback } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/original-client";
 import { romanticTracks } from "@/components/SoundtrackSelector";
 import { cn } from "@/lib/utils";
-import { useLanguage, FooterLanguageToggle } from "@/hooks/use-language";
+import { useLanguage, FooterLanguageToggle, LanguageProvider } from "@/hooks/use-language";
+import { ISADORA_GIFT_SLUG, localizeIsadoraGift, giftInvitation } from "@/lib/isadora-gift";
 
 interface Memory {
   imageUrl: string;
   caption: string;
+  title?: string;
 }
 
 interface GiftPageData {
@@ -79,12 +81,13 @@ María`,
   }]
 };
 
-const RegaloPage = () => {
+const GiftPageContent = () => {
   const { t, language } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const qrRef = useRef<HTMLDivElement>(null);
-  const [pageData, setPageData] = useState<GiftPageData | null>(null);
+  const [originalPageData, setPageData] = useState<GiftPageData | null>(null);
+  const pageData = originalPageData ? localizeIsadoraGift(originalPageData, language) : null;
   const [isLoading, setIsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [musicActivated, setMusicActivated] = useState(false);
@@ -140,7 +143,7 @@ const RegaloPage = () => {
       }, 500);
       return () => clearTimeout(timer);
     }
-  }, [pageData, musicActivated]);
+  }, [originalPageData, musicActivated]);
 
   const handleMusicActivate = useCallback(() => {
     setMusicActivated(true);
@@ -397,6 +400,25 @@ const RegaloPage = () => {
       )}
 
       {/* QR Code Download Section */}
+      {pageData.slug === ISADORA_GIFT_SLUG && (
+        <section className="px-4 pb-12 sm:pb-16" aria-label={giftInvitation[language].title}>
+          <div className="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-card p-6 text-center sm:p-10">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">
+              <Sparkles className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-2xl font-semibold sm:text-3xl">{giftInvitation[language].title}</h2>
+            <p className="mx-auto mb-6 mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">{giftInvitation[language].description}</p>
+            <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal px-6 py-3 sm:w-auto">
+              <Link to="/crear">
+                <Heart className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {giftInvitation[language].action}
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </section>
+      )}
+
       <section className="py-16 sm:py-24 px-4 border-t border-border">
         <div className="container mx-auto max-w-md text-center">
           <motion.div
@@ -445,6 +467,16 @@ const RegaloPage = () => {
       </footer>
     </main>
   );
+};
+
+const RegaloPage = () => {
+  const { id } = useParams<{ id: string }>();
+  // Only this showcase gift prioritizes IP language over a previously saved choice.
+  return id === ISADORA_GIFT_SLUG ? (
+    <LanguageProvider preferCountry>
+      <GiftPageContent />
+    </LanguageProvider>
+  ) : <GiftPageContent />;
 };
 
 export default RegaloPage;
