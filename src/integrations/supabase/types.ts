@@ -21,6 +21,7 @@ export type Database = {
           gift_page_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           activation_code_id: string
           created_at?: string
@@ -61,6 +62,7 @@ export type Database = {
           is_active: boolean
           uses_remaining: number | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -95,6 +97,7 @@ export type Database = {
           stripe_session_id: string | null
           stripe_subscription_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -150,6 +153,7 @@ export type Database = {
           your_name: string
           youtube_video_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cover_photo_position?: string | null
           cover_photo_url?: string | null
@@ -205,6 +209,7 @@ export type Database = {
           id: string
           tx_hash: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
